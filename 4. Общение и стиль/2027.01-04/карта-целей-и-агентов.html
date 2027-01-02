@@ -1,0 +1,437 @@
+<title>Карта общения и стиля</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#F3EEF4;
+    --surface:#FFFFFF;
+    --surface-2:#E8DEEA;
+    --ink:#241925;
+    --ink-soft:#5B4B5E;
+    --ink-faint:#8A7B8D;
+    --accent:#B23A6B;
+    --accent-ink:#7A2049;
+    --accent-soft:#F0D3DF;
+    --route:#3F7D7A;
+    --support:#2E7D53;
+    --support-soft:#DCEFE3;
+    --growth:#6E42B8;
+    --growth-soft:#EAE0F9;
+    --border:#DED0DE;
+    --shadow: 0 1px 2px rgba(36,25,37,.04), 0 8px 24px -12px rgba(36,25,37,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1B1220;
+      --surface:#271A2C;
+      --surface-2:#332140;
+      --ink:#F3E9F4;
+      --ink-soft:#C9B4CB;
+      --ink-faint:#9A85A0;
+      --accent:#E8779F;
+      --accent-ink:#FFC9DC;
+      --accent-soft:#3D1E2C;
+      --route:#7FC4BE;
+      --support:#6FCE9E;
+      --support-soft:#1B3A2C;
+      --growth:#C1A3F2;
+      --growth-soft:#332450;
+      --border:#3E2C46;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -14px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1B1220;
+    --surface:#271A2C;
+    --surface-2:#332140;
+    --ink:#F3E9F4;
+    --ink-soft:#C9B4CB;
+    --ink-faint:#9A85A0;
+    --accent:#E8779F;
+    --accent-ink:#FFC9DC;
+    --accent-soft:#3D1E2C;
+    --route:#7FC4BE;
+    --support:#6FCE9E;
+    --support-soft:#1B3A2C;
+    --growth:#C1A3F2;
+    --growth-soft:#332450;
+    --border:#3E2C46;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -14px rgba(0,0,0,.55);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Public Sans', system-ui, -apple-system, sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,.eyebrow{ font-family:'Bricolage Grotesque', system-ui, sans-serif; text-wrap:balance; }
+  code, .mono{ font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  a{ color:var(--route); }
+
+  .wrap{ max-width:1040px; margin:0 auto; padding: 56px 24px 96px; }
+
+  header.hero{
+    display:flex; flex-direction:column; gap:10px;
+    padding-bottom:36px; margin-bottom:40px;
+    border-bottom:1px solid var(--border);
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent-ink); font-weight:600;
+  }
+  .kicker::before{ content:"✦"; color:var(--accent); }
+  header.hero h1{
+    font-size: clamp(30px, 4.4vw, 44px);
+    font-weight:800; margin:2px 0 4px; letter-spacing:-.01em;
+  }
+  header.hero .sub{ color:var(--ink-soft); font-size:16px; max-width:660px; }
+  .meta-row{ display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .meta-chip{
+    display:flex; align-items:center; gap:7px;
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:999px; padding:6px 14px; font-size:13px; color:var(--ink-soft);
+    box-shadow:var(--shadow);
+  }
+  .meta-chip b{ color:var(--ink); font-weight:600; }
+
+  .route{ position:relative; }
+  section.stop{ position:relative; padding-left:40px; margin-bottom:52px; }
+  section.stop::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:-52px;
+    width:2px; background:var(--border);
+  }
+  section.stop:last-child::before{ display:none; }
+  section.stop .dot{
+    position:absolute; left:0; top:2px;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--surface); border:2px solid var(--route);
+    display:flex; align-items:center; justify-content:center;
+    font-size:10.5px; font-weight:700; color:var(--route);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .stop-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:4px; }
+  .stop-head h2{ font-size:23px; font-weight:700; margin:0; }
+  .stop-note{ color:var(--ink-faint); font-size:14px; margin:0 0 20px; }
+
+  .diag-list{ display:flex; flex-direction:column; gap:12px; }
+  .diag-item{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:14px 16px; box-shadow:var(--shadow);
+  }
+  .diag-num{
+    font-family:'JetBrains Mono', monospace; font-weight:600; font-size:13px;
+    color:var(--accent-ink); background:var(--accent-soft);
+    border-radius:7px; padding:3px 8px; flex:none; margin-top:2px;
+  }
+  .diag-item p{ margin:0; font-size:15px; }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media(min-width:760px){ .grid.cols-2{ grid-template-columns:1fr 1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:20px 22px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .card h3{ font-size:17px; margin:0; font-weight:700; }
+  .tag{
+    font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    border-radius:999px; padding:4px 10px; flex:none; white-space:nowrap;
+  }
+  .tag.support{ background:var(--support-soft); color:var(--support); }
+  .tag.growth{ background:var(--growth-soft); color:var(--growth); }
+  .tag.prio-high{ background:var(--accent-soft); color:var(--accent-ink); }
+  .tag.prio-med{ background:var(--surface-2); color:var(--ink-soft); }
+
+  .card .field-label{
+    font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-faint); font-weight:600; margin:8px 0 2px;
+  }
+  .card p{ margin:0; font-size:14.5px; color:var(--ink); }
+  .card p.soft{ color:var(--ink-soft); }
+  .res-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }
+  .res-chip{
+    font-size:12.5px; background:var(--surface-2); border:1px solid var(--border);
+    border-radius:8px; padding:5px 9px; color:var(--ink-soft);
+  }
+  .res-chip b{ color:var(--ink); }
+
+  .class-row{ display:flex; gap:18px; flex-wrap:wrap; }
+  .class-box{
+    flex:1 1 260px; border:1px solid var(--border); border-radius:14px;
+    padding:18px 20px; background:var(--surface); box-shadow:var(--shadow);
+  }
+  .class-box h4{ margin:0 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.05em; }
+  .class-box.support h4{ color:var(--support); }
+  .class-box.growth h4{ color:var(--growth); }
+  .class-box ul{ margin:0; padding-left:18px; font-size:14.5px; color:var(--ink-soft); }
+  .class-box li{ margin-bottom:4px; }
+
+  .waves{ display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:760px){ .waves{ grid-template-columns:repeat(3,1fr); } }
+  .wave{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:18px 20px; box-shadow:var(--shadow);
+  }
+  .wave .wave-eyebrow{ font-size:11.5px; color:var(--route); font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .wave h4{ margin:4px 0 10px; font-size:16px; }
+  .wave ul{ margin:0; padding-left:18px; font-size:14px; color:var(--ink-soft); }
+  .wave li{ margin-bottom:6px; }
+
+  .first-step{
+    background:linear-gradient(160deg, var(--accent-soft), var(--surface) 65%);
+    border:1px solid var(--border); border-radius:16px; padding:24px 26px;
+    box-shadow:var(--shadow);
+  }
+  .first-step h3{ margin:0 0 8px; font-size:18px; }
+  .first-step p{ margin:0 0 14px; font-size:15px; color:var(--ink-soft); }
+  .prompt-box{
+    background:var(--surface); border:1px dashed var(--border); border-radius:10px;
+    padding:14px 16px; font-family:'JetBrains Mono', monospace; font-size:13px;
+    color:var(--ink); white-space:pre-wrap; line-height:1.6;
+  }
+
+  footer{
+    margin-top:56px; padding-top:20px; border-top:1px solid var(--border);
+    color:var(--ink-faint); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    section.stop{ animation: rise .5s ease both; }
+    section.stop:nth-of-type(2){ animation-delay:.05s; }
+    section.stop:nth-of-type(3){ animation-delay:.1s; }
+    section.stop:nth-of-type(4){ animation-delay:.15s; }
+    section.stop:nth-of-type(5){ animation-delay:.2s; }
+    @keyframes rise{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Сфера · Общение и стиль</span>
+    <h1>Карта общения на триместр</h1>
+    <p class="sub">Обзор триместра 2026.09-12 и новые цели — от навязанной цели расширять
+      круг общения к честно выбранному приоритету: образ/стиль как главная цель,
+      близость с Ириной без графика, первый шаг в блог.</p>
+    <div class="meta-row">
+      <span class="meta-chip">🗓 <b>Интервью:</b>&nbsp;2027.01.02</span>
+      <span class="meta-chip">📍 <b>Горизонт:</b>&nbsp;январь–апрель 2027</span>
+      <span class="meta-chip">👔 <b>Главная цель:</b>&nbsp;образ и стиль</span>
+    </div>
+  </header>
+
+  <div class="route">
+
+    <section class="stop">
+      <span class="dot">1</span>
+      <div class="stop-head"><h2>🔍 Диагноз</h2></div>
+      <p class="stop-note">Итог триместра 2026.09-12: план сближения не соответствовал реальности, расширение круга — не настоящий приоритет, образ дорос до главной цели.</p>
+      <div class="diag-list">
+        <div class="diag-item">
+          <span class="diag-num">01</span>
+          <p>План сближения с <b>Ириной</b> («Шаг 1», переезд, еженедельный чек-ин) не
+          соответствует реальности — она живёт отдельно по логистике (1,5-2 часа от
+          работы) и своему выбору самостоятельности. Нужна не программа, а спонтанная
+          поддержка близости на расстоянии.</p>
+        </div>
+        <div class="diag-item">
+          <span class="diag-num">02</span>
+          <p>Целенаправленное <b>расширение круга общения</b> — не реальный приоритет
+          пользователя, а навязанная прошлым интервью цель. Подтверждено прямо:
+          «специально ставить цель знакомиться с людьми не нужно».</p>
+        </div>
+        <div class="diag-item">
+          <span class="diag-num">03</span>
+          <p>Интерес к <b>образу/стилю</b> дорос до полноценной надцели, но без
+          системного ведения (капсула на все случаи, запах, впечатление) рискует
+          остаться на уровне интереса, как и раньше.</p>
+        </div>
+        <div class="diag-item">
+          <span class="diag-num">04</span>
+          <p>Идея <b>блога</b> существует давно как часть надцелей, но без выбранной
+          темы и первого шага остаётся нереализованной.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop">
+      <span class="dot">2</span>
+      <div class="stop-head"><h2>🤖 Цели триместра</h2></div>
+      <p class="stop-note">Рост — образ и стиль как главная цель; две поддерживающие цели держат блог и близость без давления.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-top">
+            <h3>Цель #1 · Образ и стиль</h3>
+            <span class="tag growth">Рост · экзамен</span>
+          </div>
+          <p><b>Цель:</b> постепенное обновление образа — капсульный гардероб на все
+          случаи жизни, знания о стиле/запахе/внешнем виде, нужное впечатление везде.</p>
+          <p class="field-label">Способ достижения</p>
+          <p class="soft">Агент «Преображение» ведёт `стиль-и-гардероб.md`, в дни цвета
+          «Общение» — задача купить одну вещь капсулы по сезону, плюс исследования по
+          запаху/аксессуарам.</p>
+          <p class="field-label">Приоритет / эффект</p>
+          <p class="mono soft">Высокий · осознанно выбранная главная цель триместра (надцель №1)</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Цель #2 · Блог — первый шаг</h3>
+            <span class="tag support">Поддерживающая</span>
+          </div>
+          <p><b>Цель:</b> найти тему блога (интересно и самому, и читателю), начать
+          вести — пусть как дневник для себя/узкого круга, без цели сразу набрать
+          аудиторию.</p>
+          <p class="field-label">Способ достижения</p>
+          <p class="soft">Агент «Преображение» помогает сузить тему, предлагает формат
+          старта и регулярность, даёт источники по запросу.</p>
+          <p class="field-label">Приоритет / эффект</p>
+          <p class="mono soft">Средний · вторичная задача, не конкурирует с Целью #1</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card">
+          <div class="card-top">
+            <h3>Цель #3 · Близость с Ириной без графика</h3>
+            <span class="tag support">Поддерживающая</span>
+          </div>
+          <p><b>Цель:</b> поддерживать настоящую близость без программы и напоминаний —
+          спонтанно, по важному поводу. Ближайшая возможность — личная встреча в
+          новогодние праздники, если Ирина приедет в гости.</p>
+          <p class="field-label">Способ достижения</p>
+          <p class="soft">Агент «Сближение» не ведёт график, а фиксирует факты и
+          готовит темы только по прямой просьбе пользователя.</p>
+          <p class="field-label">Приоритет / эффект</p>
+          <p class="mono soft">Высокий по значимости, но не по объёму регулярной работы — качество момента, а не частота контакта</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop">
+      <span class="dot">3</span>
+      <div class="stop-head"><h2>🗺️ Карта агентов</h2></div>
+      <p class="stop-note">Фотоархив сферы исчерпан (4 из 4) — новые задачи закреплены за уже существующими агентами, не за новыми.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <h3>Агент · Преображение <span class="mono" style="font-size:12px;color:var(--ink-faint)">(бывш. «Тренер знакомств»)</span></h3>
+            <span class="tag prio-high">Приоритет: высокий</span>
+          </div>
+          <p class="field-label">Боль</p>
+          <p class="soft">Образ/стиль — главная цель, но без системного ведения рискует
+          остаться интересом, не результатом; идея блога без темы и первого шага
+          остаётся идеей.</p>
+          <p class="field-label">Что делает</p>
+          <p>Ведёт капсульный гардероб, запах, впечатление (главная задача); помогает
+          выбрать тему блога и начать вести, без форсирования масштаба (вторичная);
+          раз в 1-2 месяца — сверка «карты преображения» по ролям (стиль, блогер,
+          партнёр). Активное обучение знакомствам с незнакомцами — неактивная функция,
+          не удалена.</p>
+          <p class="field-label">Ресурсы</p>
+          <div class="res-row">
+            <span class="res-chip">📓 <b>стиль-и-гардероб.md</b> — цветотипы, фигуры, причёски, капсулы</span>
+            <span class="res-chip">🔗 источники по запаху/блогу — уточнить у пользователя</span>
+          </div>
+          <p class="field-label">Ожидаемый эффект</p>
+          <p class="mono soft">Образ становится результатом, а не только интересом; блог получает тему и первый шаг без давления</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Агент · Сближение</h3>
+            <span class="tag prio-high">Приоритет: высокий (по значимости)</span>
+          </div>
+          <p class="field-label">Боль</p>
+          <p class="soft">План «Шаг 1» не соответствует реальности раздельного
+          проживания — нужна не программа, а спонтанная поддержка.</p>
+          <p class="field-label">Что делает — с 2027.01.02</p>
+          <p>Не ведёт график и не напоминает о контакте; фиксирует факты (визиты,
+          самочувствие) и готовит темы/формулировки только по прямой просьбе
+          пользователя — например, перед возможной встречей на праздниках.</p>
+          <p class="field-label">Ожидаемый эффект</p>
+          <p class="mono soft">Близость поддерживается без давления и без забывания важных моментов</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop">
+      <span class="dot">4</span>
+      <div class="stop-head"><h2>Классификация целей</h2></div>
+      <div class="class-row">
+        <div class="class-box growth">
+          <h4>Рост / экзамен</h4>
+          <ul>
+            <li>Цель #1 — Образ и стиль.</li>
+          </ul>
+        </div>
+        <div class="class-box support">
+          <h4>Поддерживающие</h4>
+          <ul>
+            <li>Цель #2 — Блог, первый шаг.</li>
+            <li>Цель #3 — Близость с Ириной без графика.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop">
+      <span class="dot">5</span>
+      <div class="stop-head"><h2>Roadmap</h2></div>
+      <div class="waves">
+        <div class="wave">
+          <span class="wave-eyebrow">Волна 1 · 1–2 недели</span>
+          <h4>Быстрые победы</h4>
+          <ul>
+            <li>Первая покупка капсулы по сезону.</li>
+            <li>Первая сессия по выбору темы блога.</li>
+          </ul>
+        </div>
+        <div class="wave">
+          <span class="wave-eyebrow">Волна 2 · 3–8 недель</span>
+          <h4>Основа</h4>
+          <ul>
+            <li>Капсула и знания по стилю/запаху пополняются регулярно.</li>
+            <li>Блог получает первые посты, хотя бы для узкого круга.</li>
+          </ul>
+        </div>
+        <div class="wave">
+          <span class="wave-eyebrow">Волна 3 · до 4 месяцев</span>
+          <h4>Масштаб</h4>
+          <ul>
+            <li>Первая сверка «карты преображения» по ролям.</li>
+            <li>Честный итог по близости с Ириной, без форсирования выводов.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="first-step">
+    <h3>⚡ Первый шаг сегодня</h3>
+    <p>Открой чат с Игорем Новиковым («Преображение») и пришли, какую одну вещь капсулы
+    хочешь закрыть в первую очередь — или какая тема для блога сейчас кажется самой
+    интересной, даже если ещё не до конца оформлена.</p>
+    <div class="prompt-box">Игорь, начинаем новый триместр. Хочу обновить капсулу на
+сезон — вот что сейчас не хватает: [список].
+
+Также думаю о теме для блога: [черновая идея]. Помоги сузить и понять, с чего начать.</div>
+  </div>
+
+  <footer>
+    <span>Интервью-обзор по сфере «Общение и стиль» · 2027.01.02</span>
+    <span>Полная расшифровка — obshchenie-i-stil.md</span>
+  </footer>
+
+</div>
